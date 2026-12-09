@@ -2,16 +2,17 @@
 
 Фронтенд учебного Telegram Mini App `naak7MiniAppSimpleBot`.
 
-React 19 + TypeScript + Vite. В проде собирается в Docker-образ с nginx;
-`/api/` проксируется в Go-бэкенд (`http://api:8080`).
+React 19 + TypeScript + Vite. В проде собирается в Docker-образ с nginx
+(в основном проекте) или статикой на GitHub Pages.
 
 ## Что внутри
 
 - `index.html` — подключает официальный SDK `https://telegram.org/js/telegram-web-app.js`
 - `src/telegram.ts` — `ready()`, `expand()`, применение темы Telegram к CSS-переменным
 - `src/App.tsx` — две кнопки: `GET /api/hello` и `GET /api/time`, показ JSON-ответа
-- `src/api.ts` — fetch с таймаутом 10 с
-- `nginx.conf` — SPA + прокси `/api/` + `/healthz`
+- `src/api.ts` — fetch с таймаутом 10 с и настраиваемым `VITE_API_BASE`
+- `nginx.conf` — SPA + прокси `/api/` + `/healthz` (для Docker-варианта)
+- `.github/workflows/pages.yml` — сборка и деплой на GitHub Pages
 
 ## Локальная разработка
 
@@ -50,8 +51,32 @@ docker run --rm -p 8111:80 simple-min-app-front
 Образ используется из `docker-compose.yml` бэкенда (`naak7_miniapp_simple`).
 Там же nginx-прокси находит сервис `api` по имени в сети `local_dev_net`.
 
+## GitHub Pages
+
+Сайт: https://chakmol2008.github.io/simple-min-app-front/
+
+Деплой делает workflow `.github/workflows/pages.yml` при пуше в `main`.
+В настройках репозитория должно быть:
+
+**Settings → Pages → Build and deployment → Source: GitHub Actions**
+
+Сборка использует:
+
+- `VITE_BASE=/simple-min-app-front/` — сайт живёт в подкаталоге `github.io`;
+- `VITE_API_BASE` — публичный HTTPS-адрес Go API (туннель).
+
+Оба значения заданы в `.github/workflows/pages.yml` / переменных репозитория.
+`VITE_API_BASE` удобно хранить в **Settings → Secrets and variables → Actions →
+Variables → New repository variable** (например,
+`https://xxx.trycloudflare.com`). После изменения переменной нужно перезапустить
+workflow (`Actions → Deploy frontend to GitHub Pages → Run workflow`).
+
+Важно: Pages отдаёт уже собранные файлы. Пуш «сырых» исходников (`src/*.tsx`)
+ничего не даст — браузер не умеет исполнять TypeScript, нужен билд.
+
 ## Требования Telegram
 
 Mini App открывается только по **HTTPS** с валидным сертификатом.
-Для локальной проверки нужен туннель; адрес записывается в `APP_URL`
-бэкенда, и бот отдаёт кнопку `web_app` с этим адресом.
+GitHub Pages подходит для фронта, но API должен быть доступен публично
+(туннель) — тогда укажите его в `VITE_API_BASE`, а на бэкенде разрешите
+origin Pages в `CORS_ALLOWED_ORIGINS`.

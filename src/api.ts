@@ -19,7 +19,15 @@ export class ApiError extends Error {
   }
 }
 
+// На GitHub Pages относительный /api/ попадёт в github.io, поэтому адрес
+// бэкенда задаётся на этапе сборки: VITE_API_BASE=https://api.example.com
+const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/+$/, '')
+
 const TIMEOUT_MS = 10_000
+
+export function apiURL(path: string): string {
+  return `${API_BASE}${path}`
+}
 
 export async function callApi(path: string): Promise<ApiCallResult> {
   const started = performance.now()
@@ -27,7 +35,7 @@ export async function callApi(path: string): Promise<ApiCallResult> {
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
 
   try {
-    const response = await fetch(path, {
+    const response = await fetch(apiURL(path), {
       headers: { Accept: 'application/json' },
       signal: controller.signal,
     })
