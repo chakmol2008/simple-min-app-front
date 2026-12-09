@@ -78,6 +78,8 @@ Actions → Deploy frontend to GitHub Pages → Run workflow).
 ## Требования Telegram
 
 Mini App открывается только по **HTTPS** с валидным сертификатом.
-GitHub Pages подходит для фронта, но API должен быть доступен публично
-(туннель) — тогда укажите его в `VITE_API_BASE`, а на бэкенде разрешите
-origin Pages в `CORS_ALLOWED_ORIGINS`.
+GitHub Pages подходит для фронта, но API должен быть доступен публично —
+для этого используется localtunnel (`https://<subdomain>.loca.lt`).
+Адрес API укажите в `VITE_API_BASE` (`.env.production`), а на бэкенде
+разрешите origin Pages в `CORS_ALLOWED_ORIGINS` и заголовок
+`bypass-tunnel-reminder` в CORS.
