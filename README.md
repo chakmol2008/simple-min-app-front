@@ -79,7 +79,7 @@ Actions → Deploy frontend to GitHub Pages → Run workflow).
 
 Mini App открывается только по **HTTPS** с валидным сертификатом.
 GitHub Pages подходит для фронта, но API должен быть доступен публично —
-для этого используется localtunnel (`https://<subdomain>.loca.lt`).
+для этого используется ngrok (бесплатный dev domain `*.ngrok-free.dev`).
 Адрес API укажите в `VITE_API_BASE` (`.env.production`), а на бэкенде
-разрешите origin Pages в `CORS_ALLOWED_ORIGINS` и заголовок
-`bypass-tunnel-reminder` в CORS.
+разрешите origin Pages в `CORS_ALLOWED_ORIGINS` и заголовки
+`ngrok-skip-browser-warning`, `bypass-tunnel-reminder` в CORS.
