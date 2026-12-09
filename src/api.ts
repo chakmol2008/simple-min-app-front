@@ -36,7 +36,12 @@ export async function callApi(path: string): Promise<ApiCallResult> {
 
   try {
     const response = await fetch(apiURL(path), {
-      headers: { Accept: 'application/json' },
+      headers: {
+        Accept: 'application/json',
+        // localtunnel показывает страницу-заглушку для браузерных запросов;
+        // заголовок отключает её для API-запросов.
+        'bypass-tunnel-reminder': 'true',
+      },
       signal: controller.signal,
     })
     const durationMs = Math.round(performance.now() - started)
