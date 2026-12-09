@@ -38,9 +38,10 @@ export async function callApi(path: string): Promise<ApiCallResult> {
     const response = await fetch(apiURL(path), {
       headers: {
         Accept: 'application/json',
-        // localtunnel показывает страницу-заглушку для браузерных запросов;
-        // заголовок отключает её для API-запросов.
+        // localtunnel/ngrok показывают страницу-заглушку для браузерных
+        // запросов; заголовки отключают её для API.
         'bypass-tunnel-reminder': 'true',
+        'ngrok-skip-browser-warning': 'true',
       },
       signal: controller.signal,
     })
