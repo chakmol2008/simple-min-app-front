@@ -28,12 +28,17 @@ jobs:
       - run: npm ci
 
       # base = /<repo>/ — сайт живёт в подкаталоге github.io.
-      # VITE_API_BASE — публичный адрес Go API (задаётся в Settings → Variables).
+      # VITE_API_BASE берётся из .env.production; переменная репозитория
+      # VITE_API_BASE (Settings → Variables) переопределяет её.
       - name: Build
-        run: npm run build
+        run: |
+          if [ -n "${VITE_API_BASE_VAR}" ]; then
+            echo "VITE_API_BASE=${VITE_API_BASE_VAR}" > .env.production.local
+          fi
+          npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+          VITE_API_BASE_VAR: ${{ vars.VITE_API_BASE }}
 
       - uses: actions/configure-pages@v5
 

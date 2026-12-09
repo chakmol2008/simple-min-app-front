@@ -62,14 +62,15 @@ docker run --rm -p 8111:80 simple-min-app-front
 
 Сборка использует:
 
-- `VITE_BASE=/simple-min-app-front/` — сайт живёт в подкаталоге `github.io`;
-- `VITE_API_BASE` — публичный HTTPS-адрес Go API (туннель).
+- `VITE_BASE=/simple-min-app-front/` — сайт живёт в подкаталоге `github.io`
+  (задаётся в workflow);
+- `VITE_API_BASE` — публичный HTTPS-адрес Go API (туннель). Хранится в
+  `.env.production` и коммитится, чтобы Pages собирался без ручных настроек.
+  Переменная репозитория `VITE_API_BASE` (Settings → Secrets and variables →
+  Actions → Variables) при наличии переопределяет файл.
 
-Оба значения заданы в `.github/workflows/pages.yml` / переменных репозитория.
-`VITE_API_BASE` удобно хранить в **Settings → Secrets and variables → Actions →
-Variables → New repository variable** (например,
-`https://xxx.trycloudflare.com`). После изменения переменной нужно перезапустить
-workflow (`Actions → Deploy frontend to GitHub Pages → Run workflow`).
+После изменения адреса API запушьте `main` (или запустите workflow вручную:
+Actions → Deploy frontend to GitHub Pages → Run workflow).
 
 Важно: Pages отдаёт уже собранные файлы. Пуш «сырых» исходников (`src/*.tsx`)
 ничего не даст — браузер не умеет исполнять TypeScript, нужен билд.
