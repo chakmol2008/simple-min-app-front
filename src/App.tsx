@@ -31,7 +31,7 @@ export default function App() {
       return
     }
 
-    setInTelegram(true)
+    setInTelegram(Boolean(wa.initData))
     setUser(wa.initDataUnsafe?.user ?? null)
     setPlatform(wa.platform || 'unknown')
     setSdkVersion(wa.version || 'unknown')
